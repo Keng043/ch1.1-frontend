@@ -1,7 +1,7 @@
 services:
   frontend:
     build:
-      context: .
+      context: ./frontend
       dockerfile: Dockerfile
     image: my-quasar-frontend:latest
     container_name: my-quasar-frontend-container

@@ -29,3 +29,7 @@ yarn-error.log*
 logs/
 *.log
 !.env.example
+
+# Local backup from the Lab workspace
+/frontend.local-backup/
+/frontend/dist/
