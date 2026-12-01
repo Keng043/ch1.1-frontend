@@ -16,11 +16,11 @@ app.get('/api/demo', async (_req, res, next) => {
     await appendFile(accessLog, `${new Date().toISOString()} GET /api/demo\n`)
     res.json({
       git: {
-        title: 'Advanced Git Workflow',
+        title: 'ก้องเกียรติ จิรวัฒนคุณากร',
         detail: 'ใช้ feature branch และตรวจการเปลี่ยนแปลงผ่าน Pull Request',
       },
       docker: {
-        title: 'Advanced Docker',
+        title: '6704101306',
         detail: 'ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose',
       },
     })
