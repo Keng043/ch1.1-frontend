@@ -24,3 +24,12 @@ node_modules
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Backend runtime files
+logs/
+*.log
+!.env.example
+
+# Local backup from the Lab workspace
+/frontend.local-backup/
+/frontend/dist/

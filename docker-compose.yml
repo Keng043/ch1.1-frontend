@@ -1,10 +1,36 @@
 services:
   frontend:
     build:
-      context: .
+      context: ./frontend
       dockerfile: Dockerfile
     image: my-quasar-frontend:latest
     container_name: my-quasar-frontend-container
     ports:
-      - "${HOST_PORT:-8080}:80"
+      - "${HOST_PORT:-8081}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    networks:
+      - app-network
     restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: my-express-backend:latest
+    container_name: lab12-backend
+    environment:
+      PORT: "3000"
+    volumes:
+      - backend-logs:/app/logs
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+
+volumes:
+  backend-logs:
